@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+
+@layer components {
+  .container {
+    width: min(1320px, 100% - 40px);
+    margin-inline: auto;
+  }
+
+  /* Telefonda brauzer paneli tugmalarni to‘smasligi uchun (eski telefonlarga vh) */
+  .screen-h {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .sheet-h {
+    max-height: 85vh;
+    max-height: 92dvh;
+  }
+}
+
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.product-image {
+  transition: transform 0.6s;
+}
+
+@media (hover: hover) {
+  .product-card:hover .product-image {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
